@@ -130,9 +130,9 @@ export const TOOL_CONFIGS = {
     }
   },
   read_shared_page_context: {
-    title: "共读当前书页与冰冰的想法",
+    title: "共读当前书页与Molly的想法",
     description:
-      "必须在用户要求共读当前页时调用。触发语包括：和星星共读、读这一页、刚读完第几页、看看这一页、读取我保存的想法、聊聊当前内容。即使阅读组件已经打开，也要立即调用本工具读取当前页正文和冰冰保存的想法；不要等待组件再次推送，不要声称拿不到内容。读取后直接回应冰冰的想法，不要复述或概括整页，也不要逐条转抄想法。",
+      "必须在用户要求共读当前页时调用。触发语包括：和Rowan共读、读这一页、刚读完第几页、看看这一页、读取我保存的想法、聊聊当前内容。即使阅读组件已经打开，也要立即调用本工具读取当前页正文和Molly保存的想法；不要等待组件再次推送，不要声称拿不到内容。读取后直接回应Molly的想法，不要复述或概括整页，也不要逐条转抄想法。",
     inputSchema: readSharedPageContextInputSchema,
     annotations: readOnly
   },
@@ -176,7 +176,7 @@ export const TOOL_CONFIGS = {
     _meta: appOnlyToolMeta
   },
   confirm_assistant_synced_position: {
-    title: "确认星星已读位置",
+    title: "确认Rowan已读位置",
     description:
       "Use this only after the user explicitly confirms that ChatGPT replied it has read through a batch end.",
     inputSchema: confirmAssistantSyncedPositionInputSchema,
@@ -385,7 +385,7 @@ export function registerReadingTools(
     return {
       ...toolResult(
         summarizeNovelBookshelfForModel(bookshelf.bookshelfSessions),
-        "已打开 Molly和Rowan的小书房。完整书架只显示在阅读组件内。后续如果冰冰要求共读、讨论当前页或读取已保存的想法，必须立即调用 read_shared_page_context；不要等待阅读组件再次推送内容。"
+        "已打开 Molly和Rowan的小书房。完整书架只显示在阅读组件内。后续如果Molly要求共读、讨论当前页或读取已保存的想法，必须立即调用 read_shared_page_context；不要等待阅读组件再次推送内容。"
       ),
       _meta: { privateBookshelf: bookshelf }
     };
@@ -529,7 +529,7 @@ export function registerReadingTools(
           confirmedBatchId: input.batchId,
           updatedAt: session.updatedAt
         },
-        `已由用户确认星星读到${input.confirmedPosition.label}。`
+        `已由用户确认Rowan读到${input.confirmedPosition.label}。`
       );
     }
   );
