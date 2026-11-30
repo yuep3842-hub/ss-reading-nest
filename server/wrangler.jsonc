@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "ss-reading-nest-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "f5e5dbb3-5e4f-4752-872b-8ef0e5972281",
       "migrations_dir": "./migrations"
     }
   ],
